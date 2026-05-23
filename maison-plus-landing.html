@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaisonPro Marrakech — Services à Domicile</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9954A;
+    --gold-light: #E8C07D;
+    --dark: #1A1208;
+    --dark2: #2C1F0E;
+    --cream: #FAF6EE;
+    --cream2: #F0E8D8;
+    --text: #3D2B0F;
+    --muted: #8C7355;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,246,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,149,74,0.2);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.01em;
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: white !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--dark) !important; color: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: var(--dark2);
+    z-index: 0;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 3rem 6rem 4rem;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,149,74,0.12);
+    border: 1px solid rgba(201,149,74,0.3);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+    width: fit-content;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--dark); transform: translateY(-1px); }
+
+  .btn-whatsapp {
+    background: #25D366;
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-whatsapp:hover { background: #1ebe5e; transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,149,74,0.2);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Hero right — decorative */
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 3rem;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .service-tile {
+    background: rgba(250,246,238,0.06);
+    border: 1px solid rgba(201,149,74,0.25);
+    border-radius: 8px;
+    padding: 1.4rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .service-tile:hover {
+    background: rgba(201,149,74,0.1);
+    border-color: var(--gold);
+  }
+
+  .tile-icon {
+    font-size: 1.6rem;
+  }
+
+  .tile-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--cream);
+  }
+
+  .tile-desc {
+    font-size: 0.75rem;
+    color: rgba(250,246,238,0.5);
+    line-height: 1.5;
+  }
+
+  /* SERVICES SECTION */
+  .services {
+    padding: 7rem 4rem;
+    background: var(--cream);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: white;
+    border: 1px solid var(--cream2);
+    border-radius: 8px;
+    padding: 2rem 1.8rem;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(60,30,8,0.1);
+    border-color: var(--cream2);
+  }
+
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .card-emoji { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 6rem 4rem;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,149,74,0.1);
+  }
+
+  .how::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: -60px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,149,74,0.08);
+  }
+
+  .how .section-header h2 { color: var(--cream); }
+  .how .section-header p { color: rgba(250,246,238,0.55); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-card {
+    padding: 2.2rem 1.8rem;
+    border: 1px solid rgba(201,149,74,0.2);
+    border-radius: 8px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(201,149,74,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-card p {
+    font-size: 0.85rem;
+    color: rgba(250,246,238,0.5);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 7rem 4rem;
+    background: var(--cream2);
+  }
+
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .contact-inner p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-card {
+    background: white;
+    border: 1px solid var(--cream2);
+    border-radius: 8px;
+    padding: 1.8rem 2rem;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 180px;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(60,30,8,0.1);
+  }
+
+  .contact-card .cc-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .contact-card .cc-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .contact-card .cc-val { font-size: 0.95rem; font-weight: 500; color: var(--dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid rgba(201,149,74,0.15);
+  }
+
+  footer .logo-text { color: var(--cream); }
+
+  footer p {
+    font-size: 0.82rem;
+    color: rgba(250,246,238,0.4);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag  { animation: fadeUp 0.5s ease both; }
+  .hero h1   { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero p    { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-btns { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats{ animation: fadeUp 0.6s 0.4s ease both; }
+  .service-grid { animation: fadeUp 0.7s 0.25s ease both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero::before { display: none; }
+    .hero-left { padding: 5rem 1.5rem 2rem; }
+    .hero-right { background: var(--dark2); padding: 2rem 1.5rem; }
+    .tile-name, .tile-desc { color: var(--cream); }
+    .services, .how, .contact { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="8" fill="#1A1208"/>
+      <path d="M20 8L32 16V32H26V24H14V32H8V16L20 8Z" fill="#C9954A"/>
+      <rect x="17" y="24" width="6" height="8" fill="#E8C07D"/>
+      <circle cx="20" cy="15" r="2.5" fill="#FAF6EE"/>
+    </svg>
+    <span class="logo-text">Maison<span>Pro</span></span>
+  </div>
+  <ul>
+    <li><a href="#services">Nos Services</a></li>
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/212600000000" class="nav-cta">Devis Gratuit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Marrakech & région</div>
+    <h1>Votre maison,<br><em>nos experts.</em></h1>
+    <p>Peinture, plomberie, électricité, réparations — tous vos travaux à domicile confiés à des professionnels qualifiés. Intervention rapide, prix transparent, qualité garantie.</p>
+    <div class="hero-btns">
+      <a href="tel:+212600000000" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.67 19.79 19.79 0 01.5 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.91-.91a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Appeler maintenant
+      </a>
+      <a href="https://wa.me/212600000000" class="btn-whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.552 4.116 1.52 5.845L.057 23.885a.5.5 0 00.611.61l6.101-1.475A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.893a9.87 9.87 0 01-5.04-1.38l-.361-.214-3.741.904.944-3.631-.235-.374A9.855 9.855 0 012.107 12C2.107 6.526 6.526 2.107 12 2.107S21.893 6.526 21.893 12 17.474 21.893 12 21.893z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Clients satisfaits</div>
+      </div>
+      <div>
+        <div class="stat-num">48h</div>
+        <div class="stat-label">Délai d'intervention</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Devis gratuit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="service-grid">
+      <div class="service-tile">
+        <div class="tile-icon">🎨</div>
+        <div class="tile-name">Peinture</div>
+        <div class="tile-desc">Intérieur & extérieur</div>
+      </div>
+      <div class="service-tile">
+        <div class="tile-icon">🔧</div>
+        <div class="tile-name">Plomberie</div>
+        <div class="tile-desc">Fuites & installations</div>
+      </div>
+      <div class="service-tile">
+        <div class="tile-icon">⚡</div>
+        <div class="tile-name">Électricité</div>
+        <div class="tile-desc">Prises, éclairage</div>
+      </div>
+      <div class="service-tile">
+        <div class="tile-icon">❄️</div>
+        <div class="tile-name">Climatisation</div>
+        <div class="tile-desc">Pose & entretien</div>
+      </div>
+      <div class="service-tile">
+        <div class="tile-icon">🪟</div>
+        <div class="tile-name">Menuiserie</div>
+        <div class="tile-desc">Portes & fenêtres</div>
+      </div>
+      <div class="service-tile">
+        <div class="tile-icon">🧹</div>
+        <div class="tile-name">Nettoyage</div>
+        <div class="tile-desc">Post-chantier</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-tag">Ce que nous faisons</div>
+    <h2>Tous vos travaux,<br>un seul appel</h2>
+    <p>Des artisans qualifiés pour chaque besoin, sélectionnés et supervisés par notre équipe.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="card-emoji">🎨</span>
+      <h3>Peinture</h3>
+      <p>Peinture intérieure et extérieure, enduit, ravalement de façade. Finition soignée garantie.</p>
+    </div>
+    <div class="service-card">
+      <span class="card-emoji">🔧</span>
+      <h3>Plomberie</h3>
+      <p>Réparation de fuites, installation de sanitaires, débouchage. Intervention d'urgence disponible.</p>
+    </div>
+    <div class="service-card">
+      <span class="card-emoji">⚡</span>
+      <h3>Électricité</h3>
+      <p>Installation de prises, éclairage, tableau électrique. Artisans certifiés.</p>
+    </div>
+    <div class="service-card">
+      <span class="card-emoji">❄️</span>
+      <h3>Climatisation</h3>
+      <p>Installation, entretien et réparation de climatiseurs. Indispensable à Marrakech.</p>
+    </div>
+    <div class="service-card">
+      <span class="card-emoji">🪟</span>
+      <h3>Menuiserie</h3>
+      <p>Pose de portes, fenêtres, placards. Bois, aluminium et PVC.</p>
+    </div>
+    <div class="service-card">
+      <span class="card-emoji">🧱</span>
+      <h3>Carrelage & sol</h3>
+      <p>Pose de carrelage, zellige, marbre et parquet. Rénovation complète.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header">
+    <div class="section-tag" style="color: var(--gold-light);">Simple & rapide</div>
+    <h2>Comment ça marche ?</h2>
+    <p style="color: rgba(250,246,238,0.5);">En 4 étapes simples, votre problème est résolu.</p>
+  </div>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <h3>Contactez-nous</h3>
+      <p>Par téléphone ou WhatsApp. Décrivez votre besoin en quelques mots.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <h3>Devis gratuit</h3>
+      <p>Nous vous envoyons un devis clair et transparent, sans surprise.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <h3>Intervention</h3>
+      <p>Un artisan qualifié intervient à la date choisie, dans les délais convenus.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <h3>Satisfaction</h3>
+      <p>Vous validez le travail et payez uniquement si vous êtes satisfait.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-tag">Nous joindre</div>
+    <h2>Besoin d'un artisan ?<br>Contactez-nous maintenant</h2>
+    <p>Réponse garantie en moins de 2 heures. Devis gratuit et sans engagement. Nous intervenons sur Marrakech et ses alentours.</p>
+    <div class="contact-options">
+      <a href="tel:+212600000000" class="contact-card" style="text-decoration:none">
+        <div class="cc-icon">📞</div>
+        <div class="cc-label">Téléphone</div>
+        <div class="cc-val" style="color: var(--dark);">+212 6 00 00 00 00</div>
+      </a>
+      <a href="https://wa.me/212600000000" class="contact-card" style="text-decoration:none">
+        <div class="cc-icon">💬</div>
+        <div class="cc-label">WhatsApp</div>
+        <div class="cc-val" style="color: #25D366;">Écrire maintenant</div>
+      </a>
+      <div class="contact-card">
+        <div class="cc-icon">📍</div>
+        <div class="cc-label">Zone d'intervention</div>
+        <div class="cc-val" style="color: var(--dark);">Marrakech & région</div>
+      </div>
+    </div>
+    <a href="https://wa.me/212600000000" class="btn-primary" style="display:inline-flex; margin: 0 auto; font-size: 1rem; padding: 1rem 2.5rem;">
+      Obtenir un devis gratuit →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-wrap">
+    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="8" fill="#2C1F0E"/>
+      <path d="M20 8L32 16V32H26V24H14V32H8V16L20 8Z" fill="#C9954A"/>
+      <rect x="17" y="24" width="6" height="8" fill="#E8C07D"/>
+      <circle cx="20" cy="15" r="2.5" fill="#FAF6EE"/>
+    </svg>
+    <span class="logo-text">Maison<span>Pro</span></span>
+  </div>
+  <p>© 2026 MaisonPro Marrakech — Tous droits réservés</p>
+  <p style="color:rgba(250,246,238,0.3); font-size:0.8rem;">Marrakech, Maroc</p>
+</footer>
+
+</body>
+</html>
